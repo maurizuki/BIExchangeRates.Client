@@ -458,11 +458,7 @@ public sealed class ExchangeRatesClient : HttpClient, IExchangeRatesClient, ICan
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_0_OR_GREATER
 		await
 #endif
-			using var stream = await response.Content.ReadAsStreamAsync(
-#if NET5_0_OR_GREATER
-				cancellationToken
-#endif
-			);
+		using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
 		return await JsonSerializer.DeserializeAsync<T>(stream, SerializerOptions, cancellationToken);
 	}
 }
